@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title> DelMonteVp </title>
+
+  <!-- Fuente Poppins desde Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+  
+  <style>
+  
+  :root {
+  --verde-primario: #3C5B47;      /* Verde oscuro elegante (botones) */
+  --verde-secundario: #7A9E7E;    /* Verde suave olivo (detalles) */
+  --fondo: #EDEADE;               /* Fondo cálido tipo arena */
+  --texto: #2c2c2c;               /* Negro suave */
+  --gris-claro: #f4f4f4;          /* Fondos secundarios */
+  --blanco: #ffffff;
+}
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--fondo);
+    color: var(--texto);
+    line-height: 1.6;
+  }
+
+  header {
+    background-color: var(--verde-primario);
+    color: var(--blanco);
+    padding: 40px 20px;
+    text-align: center;
+  }
+
+  header h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+  }
+
+  .slogan {
+    font-style: italic;
+    font-size: 1.1em;
+    color: var(--verde-secundario);
+  }
+
+  .productos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 40px 20px;
+    gap: 25px;
+    background-color: var(--fondo);
+  }
+
+  .producto {
+    background-color: var(--blanco);
+    border: 1px solid var(--verde-secundario);
+    border-radius: 12px;
+    width: 280px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .producto:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+  }
+
+  .producto h3 {
+    margin-bottom: 10px;
+    color: var(--verde-primario);
+    font-size: 1.2em;
+  }
+
+  .producto p {
+    font-size: 0.95em;
+    margin-bottom: 10px;
+  }
+
+  .producto img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin-bottom: 12px;
+  }
+
+  /* Botón COMPRAR */
+  .boton-comprar {
+    background-color: var(--verde-primario);
+    color: white;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-top: 10px;
+  }
+
+  .boton-comprar:hover {
+    background-color: #388e3c;
+  }
+
+  /* Formulario de compra */
+  .formulario-compra {
+    margin-top: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    display: none; /* Por defecto oculto */
+  }
+
+  .formulario-compra input,
+  .formulario-compra select {
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 0.9em;
+  }
+
+  .formulario-compra button {
+    background-color: var(--verde-primario);
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+  }
+
+  .formulario-compra button:hover {
+    background-color: #388e3c;
+  }
+
+  footer {
+    background-color: var(--verde-primario);
+    color: var(--blanco);
+    text-align: center;
+    padding: 20px;
+    font-size: 0.95em;
+  }
+
+  footer a {
+    color: var(--verde-secundario);
+    text-decoration: none;
+    font-weight: bold;
+  }
+
+  footer a:hover {
+    text-decoration: underline;
+  }
+</style>
+</head>
+<body>
+    
+    <header>
+    <h1> DelMonteVp</h1>
+    <p class="slogan">Productos naturales para cuidar tu salud y energía</p>
+  </header>
+
+  <section class="productos">
+    
+    <div class="producto">
+  <h3>Sacha Jergón en Polvo</h3>
+  <img src="imagenes/WhatsApp%20Image%202025-09-13%20at%2016.24.53.jpeg" alt="Sacha Jergón">
+  <p>Antiviral, antiinflamatorio y anticancerígeno. Presentación grande y pequeña.</p>
+  <p><strong>Precio:</strong> S/ <span class="precio">50</span></p>
+
+  <button class="boton-comprar" onclick="mostrarFormulario(this, 'Sacha Jergón en Polvo')">Comprar</button>
+
+  <form class="formulario-compra" onsubmit="enviarWhatsApp(event, this)" style="display:none;">
+    <input type="hidden" name="producto" value="">
+    <input type="hidden" name="precio_unitario" value="50">
+    
+    <label>Cantidad:
+      <input type="number" name="cantidad" value="1" min="1" onchange="actualizarTotal(this)">
+    </label>
+
+    <p>Total: S/ <span class="total">50</span></p>
+
+    <input type="text" name="nombre" placeholder="Tu nombre" required />
+    <input type="text" name="direccion" placeholder="Dirección de entrega" required />
+    <input type="tel" name="telefono" placeholder="Tu número" required />
+    <select name="metodo_pago" required>
+      <option value="">Método de pago</option>
+      <option value="Yape">Yape</option>
+      <option value="Plin">Plin</option>
+      <option value="Efectivo">Efectivo</option>
+    </select>
+    <button type="submit">Enviar pedido</button>
+  </form>
+</div>
+    
+
+    <div class="producto">
+      <h3>Gomitas de Melatonina</h3>
+      <img src="imagenes/gomitas%20melatonina.jpeg" alt="Gomitas de Melatonina">
+      <p>Ayuda a dormir mejor naturalmente, sin adicción.</p>
+      
+      <p><strong>Precio:</strong> S/ <span class="precio">50</span></p>
+
+  <button class="boton-comprar" onclick="mostrarFormulario(this, 'Gomitas de Melatonina')">Comprar</button>
+
+  <form class="formulario-compra" onsubmit="enviarWhatsApp(event, this)" style="display:none;">
+    <input type="hidden" name="producto" value="">
+    <input type="hidden" name="precio_unitario" value="50">
+    
+    <label>Cantidad:
+      <input type="number" name="cantidad" value="1" min="1" onchange="actualizarTotal(this)">
+    </label>
+
+    <p>Total: S/ <span class="total">50</span></p>
+
+    <input type="text" name="nombre" placeholder="Tu nombre" required />
+    <input type="text" name="direccion" placeholder="Dirección de entrega" required />
+    <input type="tel" name="telefono" placeholder="Tu número" required />
+    <select name="metodo_pago" required>
+      <option value="">Método de pago</option>
+      <option value="Yape">Yape</option>
+      <option value="Plin">Plin</option>
+      <option value="Efectivo">Efectivo</option>
+    </select>
+    <button type="submit">Enviar pedido</button>
+  </form>
+      
+    </div>
+
+    <div class="producto">
+      <h3>Complejo B</h3>
+      <img src="imagenes/complejo%20b.jpeg" alt="Complejo"> 
+      <p>Fortalece el sistema nervioso y mejora la energía diaria.</p>
+      
+      <p><strong>Precio:</strong> S/ <span class="precio">25</span></p>
+
+  <button class="boton-comprar" onclick="mostrarFormulario(this, 'Complejo B')">Comprar</button>
+
+  <form class="formulario-compra" onsubmit="enviarWhatsApp(event, this)" style="display:none;">
+    <input type="hidden" name="producto" value="">
+    <input type="hidden" name="precio_unitario" value="25">
+    
+    <label>Cantidad:
+      <input type="number" name="cantidad" value="1" min="1" onchange="actualizarTotal(this)">
+    </label>
+
+    <p>Total: S/ <span class="total">25</span></p>
+
+    <input type="text" name="nombre" placeholder="Tu nombre" required />
+    <input type="text" name="direccion" placeholder="Dirección de entrega" required />
+    <input type="tel" name="telefono" placeholder="Tu número" required />
+    <select name="metodo_pago" required>
+      <option value="">Método de pago</option>
+      <option value="Yape">Yape</option>
+      <option value="Plin">Plin</option>
+      <option value="Efectivo">Efectivo</option>
+    </select>
+    <button type="submit">Enviar pedido</button>
+  </form>
+      
+    </div>
+
+    <div class="producto">
+      <h3>Colágeno + Calcio + Vitamina D</h3>
+      <img src="imagenes/colageno.jpeg" alt="Colageno">
+      <p>Para huesos fuertes, piel saludable y articulaciones sanas.</p>
+      
+      <p><strong>Precio:</strong> S/ <span class="precio">25</span></p>
+
+  <button class="boton-comprar" onclick="mostrarFormulario(this, 'Colágeno + Calcio + Vitamina D')">Comprar</button>
+
+  <form class="formulario-compra" onsubmit="enviarWhatsApp(event, this)" style="display:none;">
+    <input type="hidden" name="producto" value="">
+    <input type="hidden" name="precio_unitario" value="25">
+    
+    <label>Cantidad:
+      <input type="number" name="cantidad" value="1" min="1" onchange="actualizarTotal(this)">
+    </label>
+
+    <p>Total: S/ <span class="total">25</span></p>
+
+    <input type="text" name="nombre" placeholder="Tu nombre" required />
+    <input type="text" name="direccion" placeholder="Dirección de entrega" required />
+    <input type="tel" name="telefono" placeholder="Tu número" required />
+    <select name="metodo_pago" required>
+      <option value="">Método de pago</option>
+      <option value="Yape">Yape</option>
+      <option value="Plin">Plin</option>
+      <option value="Efectivo">Efectivo</option>
+    </select>
+    <button type="submit">Enviar pedido</button>
+  </form>
+      
+    </div>
+
+    <div class="producto">
+      <h3>Sal de Epsom</h3>
+      <img src="imagenes/saldeepson.jpeg" alt="sal epsom">
+      <p>Relaja, desintoxica y alivia dolores musculares. Viene suelta con cuchara.</p>
+      
+      <p><strong>Precio:</strong> S/ <span class="precio">15</span></p>
+
+  <button class="boton-comprar" onclick="mostrarFormulario(this, 'Sal de Epsom')">Comprar</button>
+
+  <form class="formulario-compra" onsubmit="enviarWhatsApp(event, this)" style="display:none;">
+    <input type="hidden" name="producto" value="">
+    <input type="hidden" name="precio_unitario" value="15">
+    
+    <label>Cantidad:
+      <input type="number" name="cantidad" value="1" min="1" onchange="actualizarTotal(this)">
+    </label>
+
+    <p>Total: S/ <span class="total">15</span></p>
+
+    <input type="text" name="nombre" placeholder="Tu nombre" required />
+    <input type="text" name="direccion" placeholder="Dirección de entrega" required />
+    <input type="tel" name="telefono" placeholder="Tu número" required />
+    <select name="metodo_pago" required>
+      <option value="">Método de pago</option>
+      <option value="Yape">Yape</option>
+      <option value="Plin">Plin</option>
+      <option value="Efectivo">Efectivo</option>
+    </select>
+    <button type="submit">Enviar pedido</button>
+  </form>
+      
+    </div>
+
+    <div class="producto">
+      <h3>Aceite de Orégano</h3>
+      <img src="imagenes/oregano.jpeg" alt="Oregano">
+      <p>Antibiótico natural. Fortalece defensas y combate infecciones.</p>
+      
+      <p><strong>Precio:</strong> S/ <span class="precio">25</span></p>
+
+  <button class="boton-comprar" onclick="mostrarFormulario(this, 'Sacha Jergón en Polvo')">Comprar</button>
+
+  <form class="formulario-compra" onsubmit="enviarWhatsApp(event, this)" style="display:none;">
+    <input type="hidden" name="producto" value="">
+    <input type="hidden" name="precio_unitario" value="25">
+    
+    <label>Cantidad:
+      <input type="number" name="cantidad" value="1" min="1" onchange="actualizarTotal(this)">
+    </label>
+
+    <p>Total: S/ <span class="total">25</span></p>
+
+    <input type="text" name="nombre" placeholder="Tu nombre" required />
+    <input type="text" name="direccion" placeholder="Dirección de entrega" required />
+    <input type="tel" name="telefono" placeholder="Tu número" required />
+    <select name="metodo_pago" required>
+      <option value="">Método de pago</option>
+      <option value="Yape">Yape</option>
+      <option value="Plin">Plin</option>
+      <option value="Efectivo">Efectivo</option>
+    </select>
+    <button type="submit">Enviar pedido</button>
+  </form>
+      
+    </div>
+
+    <div class="producto">
+      <h3>Gingo Biloba</h3>
+      <img src="imagenes/gingo.jpeg" alt="gingo">
+      <p>Mejora memoria, concentración y circulación cerebral.</p>
+      
+      <p><strong>Precio:</strong> S/ <span class="precio">25</span></p>
+
+  <button class="boton-comprar" onclick="mostrarFormulario(this, 'Sacha Jergón en Polvo')">Comprar</button>
+
+  <form class="formulario-compra" onsubmit="enviarWhatsApp(event, this)" style="display:none;">
+    <input type="hidden" name="producto" value="">
+    <input type="hidden" name="precio_unitario" value="25">
+    
+    <label>Cantidad:
+      <input type="number" name="cantidad" value="1" min="1" onchange="actualizarTotal(this)">
+    </label>
+
+    <p>Total: S/ <span class="total">25</span></p>
+
+    <input type="text" name="nombre" placeholder="Tu nombre" required />
+    <input type="text" name="direccion" placeholder="Dirección de entrega" required />
+    <input type="tel" name="telefono" placeholder="Tu número" required />
+    <select name="metodo_pago" required>
+      <option value="">Método de pago</option>
+      <option value="Yape">Yape</option>
+      <option value="Plin">Plin</option>
+      <option value="Efectivo">Efectivo</option>
+    </select>
+    <button type="submit">Enviar pedido</button>
+  </form>
+      
+    </div>
+
+    <div class="producto">
+      <h3>Cúrcuma + Jengibre + Pimienta</h3>
+      <img src="imagenes/curcuma.jpeg" alt="curcuma">
+      <p>Fórmula antiinflamatoria y antioxidante natural.</p>
+      
+      <p><strong>Precio:</strong> S/ <span class="precio">25</span></p>
+
+  <button class="boton-comprar" onclick="mostrarFormulario(this, 'Sacha Jergón en Polvo')">Comprar</button>
+
+  <form class="formulario-compra" onsubmit="enviarWhatsApp(event, this)" style="display:none;">
+    <input type="hidden" name="producto" value="">
+    <input type="hidden" name="precio_unitario" value="25">
+    
+    <label>Cantidad:
+      <input type="number" name="cantidad" value="1" min="1" onchange="actualizarTotal(this)">
+    </label>
+
+    <p>Total: S/ <span class="total">25</span></p>
+
+    <input type="text" name="nombre" placeholder="Tu nombre" required />
+    <input type="text" name="direccion" placeholder="Dirección de entrega" required />
+    <input type="tel" name="telefono" placeholder="Tu número" required />
+    <select name="metodo_pago" required>
+      <option value="">Método de pago</option>
+      <option value="Yape">Yape</option>
+      <option value="Plin">Plin</option>
+      <option value="Efectivo">Efectivo</option>
+    </select>
+    <button type="submit">Enviar pedido</button>
+  </form>
+      
+    </div>
+
+    <div class="producto">
+      <h3>Garcinia Gambogia</h3>
+      <img src="imagenes/garcinia.jpeg" alt="gambogia">
+      <p>Controla el apetito y apoya la pérdida de peso.</p>
+      
+      <p><strong>Precio:</strong> S/ <span class="precio">25</span></p>
+
+  <button class="boton-comprar" onclick="mostrarFormulario(this, 'Sacha Jergón en Polvo')">Comprar</button>
+
+  <form class="formulario-compra" onsubmit="enviarWhatsApp(event, this)" style="display:none;">
+    <input type="hidden" name="producto" value="">
+    <input type="hidden" name="precio_unitario" value="25">
+    
+    <label>Cantidad:
+      <input type="number" name="cantidad" value="1" min="1" onchange="actualizarTotal(this)">
+    </label>
+
+    <p>Total: S/ <span class="total">25</span></p>
+
+    <input type="text" name="nombre" placeholder="Tu nombre" required />
+    <input type="text" name="direccion" placeholder="Dirección de entrega" required />
+    <input type="tel" name="telefono" placeholder="Tu número" required />
+    <select name="metodo_pago" required>
+      <option value="">Método de pago</option>
+      <option value="Yape">Yape</option>
+      <option value="Plin">Plin</option>
+      <option value="Efectivo">Efectivo</option>
+    </select>
+    <button type="submit">Enviar pedido</button>
+  </form>
+      
+    </div>
+
+    <div class="producto">
+      <h3>Riñosán</h3>
+      <img src="imagenes/ri%C3%B1osan.jpeg" alt="riñosan">
+      <p>Favorece la salud de los riñones y elimina toxinas.</p>
+      
+      <p><strong>Precio:</strong> S/ <span class="precio">25</span></p>
+
+  <button class="boton-comprar" onclick="mostrarFormulario(this, 'Sacha Jergón en Polvo')">Comprar</button>
+
+  <form class="formulario-compra" onsubmit="enviarWhatsApp(event, this)" style="display:none;">
+    <input type="hidden" name="producto" value="">
+    <input type="hidden" name="precio_unitario" value="25">
+    
+    <label>Cantidad:
+      <input type="number" name="cantidad" value="1" min="1" onchange="actualizarTotal(this)">
+    </label>
+
+    <p>Total: S/ <span class="total">25</span></p>
+
+    <input type="text" name="nombre" placeholder="Tu nombre" required />
+    <input type="text" name="direccion" placeholder="Dirección de entrega" required />
+    <input type="tel" name="telefono" placeholder="Tu número" required />
+    <select name="metodo_pago" required>
+      <option value="">Método de pago</option>
+      <option value="Yape">Yape</option>
+      <option value="Plin">Plin</option>
+      <option value="Efectivo">Efectivo</option>
+    </select>
+    <button type="submit">Enviar pedido</button>
+  </form>
+      
+    </div>
+
+    <div class="producto">
+      <h3>Tocosh</h3>
+      <img src="imagenes/tocosh.jpeg" alt="tocosh">
+      <p>Refuerza el sistema inmune con antioxidantes naturales.</p>
+      
+      <p><strong>Precio:</strong> S/ <span class="precio">25</span></p>
+
+  <button class="boton-comprar" onclick="mostrarFormulario(this, 'Sacha Jergón en Polvo')">Comprar</button>
+
+  <form class="formulario-compra" onsubmit="enviarWhatsApp(event, this)" style="display:none;">
+    <input type="hidden" name="producto" value="">
+    <input type="hidden" name="precio_unitario" value="25">
+    
+    <label>Cantidad:
+      <input type="number" name="cantidad" value="1" min="1" onchange="actualizarTotal(this)">
+    </label>
+
+    <p>Total: S/ <span class="total">25</span></p>
+
+    <input type="text" name="nombre" placeholder="Tu nombre" required />
+    <input type="text" name="direccion" placeholder="Dirección de entrega" required />
+    <input type="tel" name="telefono" placeholder="Tu número" required />
+    <select name="metodo_pago" required>
+      <option value="">Método de pago</option>
+      <option value="Yape">Yape</option>
+      <option value="Plin">Plin</option>
+      <option value="Efectivo">Efectivo</option>
+    </select>
+    <button type="submit">Enviar pedido</button>
+  </form>
+      
+    </div>
+
+    <div class="producto">
+      <h3>Almendras</h3>
+      <img src="imagenes/almendra.jpeg" alt="almendra">
+      <p>Fuente de energía, proteínas, grasas buenas y fibra.</p>
+      
+      <p><strong>Precio:</strong> S/ <span class="precio">45</span></p>
+
+  <button class="boton-comprar" onclick="mostrarFormulario(this, 'Sacha Jergón en Polvo')">Comprar</button>
+
+  <form class="formulario-compra" onsubmit="enviarWhatsApp(event, this)" style="display:none;">
+    <input type="hidden" name="producto" value="">
+    <input type="hidden" name="precio_unitario" value="45">
+    
+    <label>Cantidad:
+      <input type="number" name="cantidad" value="1" min="1" onchange="actualizarTotal(this)">
+    </label>
+
+    <p>Total: S/ <span class="total">45</span></p>
+
+    <input type="text" name="nombre" placeholder="Tu nombre" required />
+    <input type="text" name="direccion" placeholder="Dirección de entrega" required />
+    <input type="tel" name="telefono" placeholder="Tu número" required />
+    <select name="metodo_pago" required>
+      <option value="">Método de pago</option>
+      <option value="Yape">Yape</option>
+      <option value="Plin">Plin</option>
+      <option value="Efectivo">Efectivo</option>
+    </select>
+    <button type="submit">Enviar pedido</button>
+  </form>
+      
+    </div>
+
+    <div class="producto">
+      <h3>Ajonjolí</h3>
+      <img src="imagenes/agonjoli.jpeg" alt="ajonjoli">
+      <p>Rico en calcio, hierro y minerales esenciales.</p>
+      
+      <p><strong>Precio:</strong> S/ <span class="precio">45</span></p>
+
+  <button class="boton-comprar" onclick="mostrarFormulario(this, 'Sacha Jergón en Polvo')">Comprar</button>
+
+  <form class="formulario-compra" onsubmit="enviarWhatsApp(event, this)" style="display:none;">
+    <input type="hidden" name="producto" value="">
+    <input type="hidden" name="precio_unitario" value="45">
+    
+    <label>Cantidad:
+      <input type="number" name="cantidad" value="1" min="1" onchange="actualizarTotal(this)">
+    </label>
+
+    <p>Total: S/ <span class="total">45</span></p>
+
+    <input type="text" name="nombre" placeholder="Tu nombre" required />
+    <input type="text" name="direccion" placeholder="Dirección de entrega" required />
+    <input type="tel" name="telefono" placeholder="Tu número" required />
+    <select name="metodo_pago" required>
+      <option value="">Método de pago</option>
+      <option value="Yape">Yape</option>
+      <option value="Plin">Plin</option>
+      <option value="Efectivo">Efectivo</option>
+    </select>
+    <button type="submit">Enviar pedido</button>
+  </form>
+      
+    </div>
+
+    <div class="producto">
+      <h3>Kiwi Deshidratado</h3>
+      <img src="imagenes/kiwi.jpeg" alt="kiwi">
+      <p>Snack saludable con vitamina C y antioxidantes. Viene en frasco de vidrio.</p>
+      
+      <p><strong>Precio:</strong> S/ <span class="precio">45</span></p>
+
+  <button class="boton-comprar" onclick="mostrarFormulario(this, 'Sacha Jergón en Polvo')">Comprar</button>
+
+  <form class="formulario-compra" onsubmit="enviarWhatsApp(event, this)" style="display:none;">
+    <input type="hidden" name="producto" value="">
+    <input type="hidden" name="precio_unitario" value="45">
+    
+    <label>Cantidad:
+      <input type="number" name="cantidad" value="1" min="1" onchange="actualizarTotal(this)">
+    </label>
+
+    <p>Total: S/ <span class="total">45</span></p>
+
+    <input type="text" name="nombre" placeholder="Tu nombre" required />
+    <input type="text" name="direccion" placeholder="Dirección de entrega" required />
+    <input type="tel" name="telefono" placeholder="Tu número" required />
+    <select name="metodo_pago" required>
+      <option value="">Método de pago</option>
+      <option value="Yape">Yape</option>
+      <option value="Plin">Plin</option>
+      <option value="Efectivo">Efectivo</option>
+    </select>
+    <button type="submit">Enviar pedido</button>
+  </form>
+      
+    </div>
+  </section>
+
+  <footer>
+    📞 Contáctanos: <a href="tel:+51963993051">+51 963 993 051</a> | 📱 <a href="https://wa.me/51963993051">Escríbenos por WhatsApp</a>
+  </footer>
+   
+       <script>
+  function enviarWhatsApp(event, form) {
+    event.preventDefault();
+
+    const producto = form.querySelector('input[name="producto"]').value;
+    const nombre = form.querySelector('input[name="nombre"]').value;
+    const direccion = form.querySelector('input[name="direccion"]').value;
+    const telefono = form.querySelector('input[name="telefono"]').value;
+    const metodo = form.querySelector('select[name="metodo_pago"]').value;
+
+    const mensaje = `Hola, quiero comprar *${producto}*.\n\n📍 Dirección: ${direccion}\n📞 Teléfono: ${telefono}\n👤 Nombre: ${nombre}\n💳 Método de pago: ${metodo}`;
+
+    const numero = "51963993051";
+    const url = `https://wa.me/${numero}?text=${encodeURIComponent(mensaje)}`;
+
+    window.open(url, '_blank');
+  }
+</script>    
+    <script>
+  function mostrarFormulario(boton, producto) {
+    const contenedor = boton.parentElement;
+    const formulario = contenedor.querySelector('.formulario-compra');
+
+    // Colocar el nombre del producto en el input oculto
+    formulario.querySelector('input[name="producto"]').value = producto;
+
+    // Mostrar el formulario (si está oculto)
+    formulario.style.display = 'block';
+
+    // Opcional: esconder el botón de compra
+    boton.style.display = 'none';
+  }
+
+  function enviarWhatsApp(event, form) {
+    event.preventDefault();
+
+    const producto = form.querySelector('input[name="producto"]').value;
+    const nombre = form.querySelector('input[name="nombre"]').value;
+    const direccion = form.querySelector('input[name="direccion"]').value;
+    const telefono = form.querySelector('input[name="telefono"]').value;
+    const metodo = form.querySelector('select[name="metodo_pago"]').value;
+
+    const mensaje = `Hola, quiero comprar *${producto}*.\n\n📍 Dirección: ${direccion}\n📞 Teléfono: ${telefono}\n👤 Nombre: ${nombre}\n💳 Método de pago: ${metodo}`;
+
+    const numero = "51963993051";
+    const url = `https://wa.me/${numero}?text=${encodeURIComponent(mensaje)}`;
+
+    window.open(url, '_blank');
+  }
+</script>
+   
+   <script>
+  function mostrarFormulario(boton, producto) {
+    const contenedor = boton.parentElement;
+    const formulario = contenedor.querySelector('.formulario-compra');
+
+    formulario.querySelector('input[name="producto"]').value = producto;
+    formulario.style.display = 'block';
+    boton.style.display = 'none';
+  }
+
+  function actualizarTotal(inputCantidad) {
+    const formulario = inputCantidad.closest('form');
+    const precioUnitario = parseFloat(formulario.querySelector('input[name="precio_unitario"]').value);
+    const cantidad = parseInt(inputCantidad.value);
+    const total = precioUnitario * cantidad;
+    formulario.querySelector('.total').innerText = total.toFixed(2);
+  }
+
+  function enviarWhatsApp(event, form) {
+    event.preventDefault();
+
+    const producto = form.querySelector('input[name="producto"]').value;
+    const precioUnitario = parseFloat(form.querySelector('input[name="precio_unitario"]').value);
+    const cantidad = parseInt(form.querySelector('input[name="cantidad"]').value);
+    const total = precioUnitario * cantidad;
+
+    const nombre = form.querySelector('input[name="nombre"]').value;
+    const direccion = form.querySelector('input[name="direccion"]').value;
+    const telefono = form.querySelector('input[name="telefono"]').value;
+    const metodo = form.querySelector('select[name="metodo_pago"]').value;
+
+    const mensaje = `Hola, quiero comprar *${producto}*.\n\nCantidad: ${cantidad}\nTotal: S/ ${total.toFixed(2)}\n\n📍 Dirección: ${direccion}\n📞 Teléfono: ${telefono}\n👤 Nombre: ${nombre}\n💳 Método de pago: ${metodo}`;
+
+    const numero = "51963993051";
+    const url = `https://wa.me/${numero}?text=${encodeURIComponent(mensaje)}`;
+
+    window.open(url, '_blank');
+  }
+</script>
+   
+   
+    
+</body>
+</html>
